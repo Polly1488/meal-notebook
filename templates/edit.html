@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Редагування · Книга рецептів{% endblock %}
+{% block content %}
+<section class="page-head">
+  <a href="{{ url_for('details', recipe_id=recipe.id) }}">До рецепта</a>
+  <h1>Редагувати рецепт</h1>
+</section>
+{% if error %}<p role="alert" class="notice">{{ error }}</p>{% endif %}
+<form class="edit" method="post">
+  <input type="hidden" name="form_token" value="{{ form_token }}">
+  {% for field, label in [('name', 'Назва'), ('category', 'Категорія'), ('area', 'Кухня')] %}
+    <label for="{{ field }}">{{ label }}</label>
+    <input id="{{ field }}" name="{{ field }}" value="{{ recipe[field] }}" maxlength="{{ limits[field] }}" required>
+  {% endfor %}
+  {% for field, label in [('ingredients', 'Інгредієнти (по одному на рядок)'), ('instructions', 'Приготування'), ('notes', 'Нотатки')] %}
+    <label for="{{ field }}">{{ label }}</label>
+    <textarea id="{{ field }}" name="{{ field }}" maxlength="{{ limits[field] }}" rows="5">{{ recipe[field] }}</textarea>
+  {% endfor %}
+  <button type="submit">Зберегти зміни</button>
+</form>
+{% endblock %}

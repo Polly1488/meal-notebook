@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Книга рецептів{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="frame top-inner">
+    <a class="brand" href="{{ url_for('index') }}">Книга рецептів<span>.</span></a>
+    <nav aria-label="Основне меню">
+      <a href="{{ url_for('index') }}"{% if request.endpoint in ('index', 'discover') %} aria-current="page"{% endif %}>Пошук</a>
+      <a href="{{ url_for('collection') }}"{% if request.endpoint in ('collection', 'details', 'edit') %} aria-current="page"{% endif %}>Моя колекція</a>
+    </nav>
+  </div>
+</header>
+<main class="frame">
+  {% for notice in get_flashed_messages() %}<p class="notice" role="status">{{ notice }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="frame">Дані та фотографії рецептів • <a href="https://www.themealdb.com/">TheMealDB</a></footer>
+</body>
+</html>

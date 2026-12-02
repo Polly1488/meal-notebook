@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "cards.html" import cards %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Що сьогодні<br>готуємо?</h1>
+    <p>Знайдіть страву в TheMealDB і збережіть рецепт до своєї колекції.</p>
+    <form class="search" action="{{ url_for('index') }}">
+      <label for="search">Назва страви англійською</label>
+      <div class="search-row">
+        <input id="search" name="q" type="search" value="{{ query }}" placeholder="Наприклад, Chicken" maxlength="100" required>
+        <button type="submit">Знайти</button>
+      </div>
+    </form>
+    <div class="examples" aria-label="Приклади пошуку">
+      {% for example in ('Chicken', 'Pasta', 'Salmon') %}
+      <a href="{{ url_for('index', q=example) }}">{{ example }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <figure class="hero-image">
+    <img src="https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg" alt="Паста пенне з томатним соусом">
+    <figcaption>Spicy Arrabiata Penne · TheMealDB</figcaption>
+  </figure>
+</section>
+{% if recipes or message %}
+<section class="results">
+  <h2>Результати пошуку{% if recipes %} <small>{{ recipes|length }}</small>{% endif %}</h2>
+  {% if message %}<p class="notice" role="status">{{ message }}</p>{% endif %}
+  {{ cards(recipes, false, form_token) }}
+</section>
+{% endif %}
+{% endblock %}

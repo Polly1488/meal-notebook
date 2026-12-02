@@ -1,0 +1,25 @@
+{% macro cards(recipes, local, form_token) %}
+<div class="grid">
+  {% for recipe in recipes %}
+  {% set href = url_for('details', recipe_id=recipe.id) if local else url_for('discover', external_id=recipe.external_id) %}
+  <article class="card">
+    {% if recipe.image_url and not local %}
+    <a href="{{ href }}" class="card-photo" tabindex="-1" aria-hidden="true"><img src="{{ recipe.image_url }}" alt="" loading="lazy"></a>
+    {% endif %}
+    <div class="card-body">
+      <p class="meta">{{ recipe.category }} <span>·</span> {{ recipe.area }}</p>
+      <h3><a href="{{ href }}">{{ recipe.name }}</a></h3>
+      <div class="actions">
+        <a href="{{ href }}">Переглянути</a>
+        {% if not local %}
+        <form action="{{ url_for('save', external_id=recipe.external_id) }}" method="post">
+          <input type="hidden" name="form_token" value="{{ form_token }}">
+          <button class="secondary" type="submit">Зберегти</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.name }} · Книга рецептів{% endblock %}
+{% block content %}
+<section class="page-head">
+  <a href="{{ url_for('collection' if local else 'index') }}">{{ 'До колекції' if local else 'До пошуку' }}</a>
+  <h1>{{ recipe.name }}</h1>
+  <p class="meta">{{ recipe.category }} <span>·</span> {{ recipe.area }}</p>
+  <div class="actions">
+    {% if local %}
+      <a class="button" href="{{ url_for('edit', recipe_id=recipe.id) }}">Редагувати</a>
+      <form method="post" action="{{ url_for('delete', recipe_id=recipe.id) }}" onsubmit="return confirm('Видалити цей рецепт із колекції?')">
+        <input type="hidden" name="form_token" value="{{ form_token }}">
+        <button class="secondary" type="submit">Видалити</button>
+      </form>
+    {% else %}
+      <form method="post" action="{{ url_for('save', external_id=recipe.external_id) }}">
+        <input type="hidden" name="form_token" value="{{ form_token }}">
+        <button type="submit">Зберегти до колекції</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+<div class="detail">
+  <section>
+    <h2>Інгредієнти</h2>
+    {% if recipe.ingredients %}
+      <ul>{% for ingredient in recipe.ingredients.splitlines() %}{% if ingredient %}<li>{{ ingredient }}</li>{% endif %}{% endfor %}</ul>
+    {% else %}
+      <p>Список інгредієнтів порожній.</p>
+    {% endif %}
+  </section>
+  <section>
+    <h2>Приготування</h2>
+    <p class="preserve">{{ recipe.instructions or 'Опис приготування відсутній.' }}</p>
+    {% if local and recipe.notes %}
+      <h2>Нотатки</h2>
+      <p class="preserve">{{ recipe.notes }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
